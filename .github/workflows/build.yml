@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: 8.11.1
       - run: unzip ClassicChess.zip
+      - run: echo "org.gradle.jvmargs=-Xmx4g" >> ClassicChess/gradle.properties
       - run: gradle -p ClassicChess assembleDebug
       - uses: actions/upload-artifact@v4
         with:
